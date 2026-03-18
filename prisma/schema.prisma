@@ -9,7 +9,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -44,7 +45,7 @@ model Favorite {
 model Note {
   id      String   @id @default(cuid())
   from    String
-  content String   @db.Text
+  content String
   date    DateTime @default(now())
 }
 
