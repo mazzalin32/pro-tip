@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  type      String // 'image' | 'video'
+  caption   String?
+  order     Int      @default(0)
+  sectionId String?
+  section   Section? @relation(fields: [sectionId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Favorite {
+  id          String   @id @default(cuid())
+  category    String // 'Songs', 'Movies', 'Quotes', etc.
+  title       String
+  description String?
+  imageUrl    String?
+  link        String?
+  createdAt   DateTime @default(now())
+}
+
+model Note {
+  id      String   @id @default(cuid())
+  from    String
+  content String   @db.Text
+  date    DateTime @default(now())
+}
+
+model SiteSetting {
+  id            String   @id @default("global")
+  countdownDate DateTime
+  activeTheme   String   @default("beige")
+  siteTitle     String   @default("Agasaro")
+  herName       String   @default("Agasaro")
+  heroSubtext   String   @default("This little universe was built just for you.")
+  giftMessage   String   @default("You are the most beautiful chapter in a story I never want to end.")
+  isBirthdayMode Boolean @default(true)
+  showMemories   Boolean @default(true)
+  showFavorites  Boolean @default(true)
+  showNotes      Boolean @default(true)
+  showGift       Boolean @default(true)
+}
+
+model Section {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+  media    Media[]
+}
